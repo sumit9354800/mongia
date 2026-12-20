@@ -4,7 +4,7 @@ import { enquireHref } from "@/lib/nav";
 import { PhoneIcon } from "@/components/icons";
 
 /** Closing call-to-action used at the bottom of most pages. */
-export function CtaBand({ title = "Free Demo Class se shuruaat karein", course = "demo" }: { title?: string; course?: string }) {
+export function CtaBand({ title = "Start with a Free Demo Class", course = "demo" }: { title?: string; course?: string }) {
   return (
     <section aria-labelledby="cta-title" className="section">
       <div className="container-x">
@@ -12,10 +12,10 @@ export function CtaBand({ title = "Free Demo Class se shuruaat karein", course =
           <div className="bg-brand absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
           <h2 id="cta-title" className="h2 text-white">{title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/80">
-            Koi fees nahi, koi pressure nahi. Lab dekhiye, trainer se miliye, phir decide kijiye.
+            No fees, no pressure. See the lab, meet the trainer, then decide.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={enquireHref(course)} className="btn btn-cta">Free Demo Book Karein</Link>
+            <Link href={enquireHref(course)} className="btn btn-cta">Book a Free Demo</Link>
             <a href={`tel:${SITE_CONFIG.phoneTel}`} className="btn btn-outline-light">
               <PhoneIcon size={18} /> {SITE_CONFIG.phoneDisplay}
             </a>

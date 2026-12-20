@@ -5,4 +5,4 @@ export function whatsappLink(message: string, number: string = SITE_CONFIG.whats
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-export const DEFAULT_WHATSAPP_MESSAGE = "Namaste! Mujhe course ki jaankari chahiye.";
+export const DEFAULT_WHATSAPP_MESSAGE = "Namaste! I would like to know more about your courses.";

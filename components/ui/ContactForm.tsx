@@ -56,8 +56,8 @@ export function ContactForm({ courses, whatsapp }: { courses: CourseOption[]; wh
     const message = String(data.get("message") ?? "").trim();
 
     const next: Errors = {};
-    if (name.length < 2) next.name = "Kripya apna naam likhein (kam se kam 2 akshar).";
-    if (!PHONE_RE.test(phone)) next.phone = "Kripya sahi 10-digit mobile number likhein.";
+    if (name.length < 2) next.name = "Please enter your name (at least 2 characters).";
+    if (!PHONE_RE.test(phone)) next.phone = "Please enter a valid 10-digit mobile number.";
     setErrors(next);
     if (next.name) return nameRef.current?.focus();
     if (next.phone) return phoneRef.current?.focus();
@@ -65,8 +65,8 @@ export function ContactForm({ courses, whatsapp }: { courses: CourseOption[]; wh
     setBusy(true);
     const courseLabel = options.find((o) => o.value === course)?.label ?? course;
     const text = [
-      "Namaste! Mujhe admission/enquiry ke liye jaankari chahiye.",
-      `Naam: ${name}`,
+      "Namaste! I would like to know more about admission.",
+      `Name: ${name}`,
       `Phone: ${phone}`,
       `Course: ${courseLabel}`,
       `Batch: ${batch}`,
@@ -98,7 +98,7 @@ export function ContactForm({ courses, whatsapp }: { courses: CourseOption[]; wh
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5" aria-describedby="form-privacy">
       <div>
-        <label htmlFor="cf-name" className={label}>Naam <span aria-hidden="true">*</span></label>
+        <label htmlFor="cf-name" className={label}>Name <span aria-hidden="true">*</span></label>
         <input
           ref={nameRef}
           id="cf-name"
@@ -110,7 +110,7 @@ export function ContactForm({ courses, whatsapp }: { courses: CourseOption[]; wh
           aria-invalid={errors.name ? true : undefined}
           aria-describedby={errors.name ? "cf-name-err" : undefined}
           className={field}
-          placeholder="Aapka naam"
+          placeholder="Your name"
         />
         {errors.name ? <p id="cf-name-err" className="mt-1.5 text-sm font-medium text-cta-to">{errors.name}</p> : null}
       </div>
@@ -154,18 +154,18 @@ export function ContactForm({ courses, whatsapp }: { courses: CourseOption[]; wh
 
       <div>
         <label htmlFor="cf-message" className={label}>Message <span className="font-normal text-ink-muted">(optional)</span></label>
-        <textarea id="cf-message" name="message" rows={3} className={field} placeholder="Koi sawal ho toh likhein…" />
+        <textarea id="cf-message" name="message" rows={3} className={field} placeholder="Any questions? Write them here…" />
       </div>
 
       <button type="submit" disabled={busy} className="btn btn-cta w-full text-base disabled:opacity-70">
-        {busy ? "Bhej rahe hain…" : "WhatsApp par Enquiry Bhejein"}
+        {busy ? "Sending…" : "Send Enquiry on WhatsApp"}
       </button>
 
       <p role="status" aria-live="polite" className="min-h-6 text-center font-medium text-[#166534]">
-        {success ? "Shukriya! WhatsApp khul gaya hai — wahan Send dabayein. Hum jaldi reply karenge." : ""}
+        {success ? "Thank you! WhatsApp has opened — tap Send there and we'll reply soon." : ""}
       </p>
       <p id="form-privacy" className="-mt-3 text-center text-sm text-ink-muted">
-        Aapki details hamare server par save nahi hoti — sirf WhatsApp message banta hai.
+        Your details are not saved on our server — the form only creates a WhatsApp message.
       </p>
     </form>
   );

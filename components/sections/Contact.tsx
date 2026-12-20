@@ -14,12 +14,12 @@ export function Contact() {
   const quick = "flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dark bg-white px-2 py-2.5 text-center font-heading text-[13px] font-semibold text-dark";
 
   return (
-    <section aria-label="Contact details aur form" className="pb-12 pt-6 md:pb-20 md:pt-10">
+    <section aria-label="Contact details and form" className="pb-12 pt-6 md:pb-20 md:pt-10">
       <div className="container-x">
         <ul className="mb-6 grid grid-cols-3 gap-2 lg:hidden">
           <li>
             <a href={`tel:${S.phoneTel}`} className={quick}>
-              <PhoneIcon size={20} className="text-cta-from" /> Call Karein
+              <PhoneIcon size={20} className="text-cta-from" /> Call Us
             </a>
           </li>
           <li>
@@ -75,14 +75,14 @@ export function Contact() {
 
             <div className="hidden gap-3 lg:flex">
               <a href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn flex-1 bg-[#075E54] text-white">
-                <WhatsAppIcon size={20} /> WhatsApp Karein
+                <WhatsAppIcon size={20} /> WhatsApp Us
               </a>
               <a href={S.mapLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline-dark flex-1">
                 Get Directions <ArrowRightIcon size={18} />
               </a>
             </div>
 
-            <MapFacade embedUrl={S.mapEmbedUrl} title={`${S.name} ka Google Map location`} />
+            <MapFacade embedUrl={S.mapEmbedUrl} title={`Google Map location of ${S.name}`} />
           </div>
         </div>
       </div>

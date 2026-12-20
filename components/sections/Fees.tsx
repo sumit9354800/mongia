@@ -11,7 +11,7 @@ export function Fees() {
         {/* md+: table */}
         <div className="reveal hidden overflow-hidden rounded-[20px] border-2 border-dark bg-white shadow-[var(--shadow-m)] md:block">
           <table className="w-full text-left">
-            <caption className="sr-only">Courses ki fees, duration aur batches</caption>
+            <caption className="sr-only">Course fees, duration and batches</caption>
             <thead className="bg-dark font-heading text-sm text-white">
               <tr>
                 <th scope="col" className="px-5 py-4 font-semibold">Course</th>
@@ -71,9 +71,9 @@ export function Fees() {
         </ul>
 
         <p className="mt-8 rounded-2xl bg-cream p-4 text-center font-medium text-dark">
-          Installment option available. Latest offers ke liye{" "}
+          Installment option available. For the latest offers,{" "}
           <a href={`tel:${SITE_CONFIG.phoneTel}`} className="font-semibold text-cta-from underline underline-offset-4">
-            call karein
+            call us
           </a>
           .
         </p>

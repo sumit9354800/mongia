@@ -89,7 +89,7 @@ export function courseSchema(course: Course) {
         name: course.name,
         description: course.short,
         url: absoluteUrl(`/courses/${course.slug}`),
-        inLanguage: "hi-Latn",
+        inLanguage: "en-IN",
         provider: { "@type": "EducationalOrganization", "@id": ORG_ID, name: S.name, sameAs: absoluteUrl("/") },
         hasCourseInstance: {
           "@type": "CourseInstance",

@@ -47,7 +47,7 @@ export function Header() {
           </Link>
           <a
             href={`tel:${S.phoneTel}`}
-            aria-label={`Call karein: ${S.phoneDisplay}`}
+            aria-label={`Call us: ${S.phoneDisplay}`}
             className="flex size-11 items-center justify-center rounded-full bg-cta text-white md:hidden"
           >
             <PhoneIcon size={20} />

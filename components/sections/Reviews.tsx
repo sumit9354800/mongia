@@ -8,12 +8,12 @@ export function Reviews() {
   return (
     <section aria-labelledby="reviews-title" className="section">
       <div className="container-x">
-        <SectionHeading id="reviews-title" eyebrow="Reviews" title="Students Kya Kehte Hain" />
+        <SectionHeading id="reviews-title" eyebrow="Reviews" title="What Our Students Say" />
         <div className="reveal">
           <ul
             id="reviews-row"
             tabIndex={0}
-            aria-label="Student reviews — side mein swipe karein"
+            aria-label="Student reviews — swipe sideways for more"
             className="snap-row -mx-4 flex gap-5 overflow-x-auto px-4 pb-4 pt-1 sm:mx-0 sm:px-1"
           >
             {items.map((t, i) => (
@@ -22,7 +22,7 @@ export function Reviews() {
                 className="w-[86%] shrink-0 rounded-[18px] border-2 border-dark bg-white p-5 shadow-[4px_4px_0_#1B1B1F] md:p-6 md:shadow-[var(--shadow-m)] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
               >
                 <figure className="flex h-full flex-col">
-                  <p role="img" aria-label={`${t.rating} mein se 5 stars`} className="text-lg leading-none tracking-[0.15em] text-cta-from">
+                  <p role="img" aria-label={`${t.rating} out of 5 stars`} className="text-lg leading-none tracking-[0.15em] text-cta-from">
                     {"★".repeat(t.rating)}
                     <span className="text-dark/25">{"★".repeat(5 - t.rating)}</span>
                   </p>

@@ -90,7 +90,7 @@ export default async function CoursePage({ params }: Props) {
                 </div>
               </dl>
               <Link href={enquireHref(course.slug)} className="btn btn-cta mt-6 w-full">
-                Free Demo Book Karein
+                Book a Free Demo
               </Link>
             </aside>
           </div>
@@ -101,7 +101,7 @@ export default async function CoursePage({ params }: Props) {
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 id="about-course" className="h2 flex items-center gap-3">
-              <RingAccent /> Course ke baare mein
+              <RingAccent /> About this Course
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-dark md:text-lg">{course.long}</p>
 
@@ -132,7 +132,7 @@ export default async function CoursePage({ params }: Props) {
                 ))}
               </ul>
               <Link href={enquireHref(course.slug)} className="btn btn-cta mt-6 w-full">
-                Free Demo Book Karein
+                Book a Free Demo
               </Link>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default async function CoursePage({ params }: Props) {
                     <span className="h3 mt-4 block">{r.name} Course</span>
                     <span className="mt-2 block flex-1 text-ink-muted">{r.short}</span>
                     <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-cta-from">
-                      {r.duration} · Details dekhein <ArrowRightIcon size={16} />
+                      {r.duration} · View details <ArrowRightIcon size={16} />
                     </span>
                   </Link>
                 </li>

@@ -103,20 +103,20 @@ export function GalleryLightbox({ items, gridId }: { items: GalleryItem[]; gridI
             )}
           </div>
           <div className="mt-4 flex items-center justify-between gap-3">
-            <button type="button" className={btn} onClick={() => go(-1)} aria-label="Pichhli photo">
+            <button type="button" className={btn} onClick={() => go(-1)} aria-label="Previous photo">
               <ChevronLeftIcon />
             </button>
             <p id="lightbox-caption" className="text-center font-heading font-semibold" aria-live="polite">
               {item.label} <span className="font-sans text-sm font-normal text-white/75">({index + 1}/{count})</span>
             </p>
-            <button type="button" className={btn} onClick={() => go(1)} aria-label="Agli photo">
+            <button type="button" className={btn} onClick={() => go(1)} aria-label="Next photo">
               <ChevronRightIcon />
             </button>
           </div>
           <button
             type="button"
             onClick={close}
-            aria-label="Gallery band karein"
+            aria-label="Close gallery"
             className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full bg-dark/85 text-white"
           >
             <XIcon />

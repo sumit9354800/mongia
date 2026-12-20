@@ -50,20 +50,20 @@ export function Hero() {
           </h1>
 
           <p className="mt-4 max-w-xl text-[17px] text-white/85 md:mt-5 md:text-xl">
-            {S.address.locality} ka practical computer institute — Basic Computer se Tally, Excel, Python aur Web
-            Design tak. Chhote batches, experienced trainers, affordable fees.
+            A practical computer institute in {S.address.locality} — from Basic Computer to Tally, Excel, Python and Web
+            Design. Small batches, experienced trainers, affordable fees.
           </p>
 
           <div className="mt-7 grid gap-3 sm:flex md:mt-8">
             <Link href={enquireHref("demo")} className="btn btn-cta text-base">
-              Free Demo Book Karein
+              Book a Free Demo
             </Link>
             <Link href="/courses" className="btn btn-outline-light text-base">
-              Courses Dekhein
+              Explore Courses
             </Link>
           </div>
 
-          <ul className="mt-7 grid grid-cols-3 gap-2 text-[13px] leading-tight text-white/85 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-3 sm:text-sm md:mt-8" aria-label="Hamari khaasiyat">
+          <ul className="mt-7 grid grid-cols-3 gap-2 text-[13px] leading-tight text-white/85 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-3 sm:text-sm md:mt-8" aria-label="Highlights">
             {[
               { t: "Certified Trainers", I: AwardIcon },
               { t: "Practical Labs", I: WrenchIcon },

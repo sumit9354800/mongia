@@ -49,7 +49,7 @@ export function BottomNav() {
         href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp par chat karein"
+        aria-label="Chat on WhatsApp"
         className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#128C7E] text-white"
       >
         <WhatsAppIcon size={22} />

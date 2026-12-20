@@ -18,7 +18,7 @@ export function Courses({ limit, filter = false, heading = true }: { limit?: num
   return (
     <section
       aria-labelledby={heading ? "courses-title" : undefined}
-      aria-label={heading ? undefined : "Sabhi courses"}
+      aria-label={heading ? undefined : "All courses"}
       className={heading ? "section" : "pb-12 pt-6 md:pb-20 md:pt-10"}
     >
       <div className="container-x">
@@ -26,8 +26,8 @@ export function Courses({ limit, filter = false, heading = true }: { limit?: num
           <SectionHeading
             id="courses-title"
             eyebrow="Courses"
-            title="Hamare Popular Courses"
-            subtitle="Beginner ho ya working professional — har level ke liye practical course."
+            title="Our Popular Courses"
+            subtitle="Whether you are a beginner or a working professional — practical courses for every level."
           />
         ) : null}
         {filter ? <CourseFilter gridId="courses-grid" emptyId="courses-empty" /> : null}
@@ -76,12 +76,12 @@ export function Courses({ limit, filter = false, heading = true }: { limit?: num
           })}
         </ul>
         {filter ? (
-          <p id="courses-empty" hidden className="py-10 text-center text-lg text-ink-muted">Koi course nahi mila</p>
+          <p id="courses-empty" hidden className="py-10 text-center text-lg text-ink-muted">No courses found</p>
         ) : null}
         {limit && limit < all.length ? (
           <div className="mt-8 text-center">
             <Link href="/courses" className="btn btn-outline-dark w-full sm:w-auto">
-              Sabhi {all.length} Courses Dekhein <ArrowRightIcon size={18} />
+              View All {all.length} Courses <ArrowRightIcon size={18} />
             </Link>
           </div>
         ) : null}

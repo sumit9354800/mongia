@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 
 export const metadata = pageMetadata({
   title: "Gallery",
-  description: `${SITE_CONFIG.name} ki computer lab, classes aur students ki photos — ${SITE_CONFIG.seoCity}.`,
+  description: `${SITE_CONFIG.name} — photos of our computer lab, classes and students — ${SITE_CONFIG.seoCity}.`,
   path: "/gallery",
 });
 
@@ -14,12 +14,12 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        title="Hamara Institute"
-        subtitle="Labs, classes aur students ki kuch jhalkiyan. Photo par tap karke badi karein."
+        title="Our Institute"
+        subtitle="A glimpse of our labs, classes and students. Tap a photo to view it larger."
         crumbs={[{ name: "Gallery", path: "/gallery" }]}
       />
       <Gallery heading={false} />
-      <CtaBand title="Lab khud aakar dekhiye" />
+      <CtaBand title="Come and see the lab for yourself" />
     </>
   );
 }

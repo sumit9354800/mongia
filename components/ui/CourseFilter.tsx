@@ -28,7 +28,7 @@ export function CourseFilter({ gridId, emptyId }: { gridId: string; emptyId: str
   return (
     <div
       role="group"
-      aria-label="Courses filter karein"
+      aria-label="Filter courses"
       className="mb-6 flex flex-wrap gap-2 md:mb-8 md:justify-center"
     >
       {CATEGORY_TABS.map((t) => {

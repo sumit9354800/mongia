@@ -1,17 +1,17 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const STEPS = [
-  { t: "Enquiry", d: "Call, WhatsApp ya form se apna course aur time batayein." },
-  { t: "Free Demo Class", d: "Ek free class attend karein, trainer aur lab dekhein." },
-  { t: "Admission", d: "Batch chunein, simple documents ke saath admission lein." },
-  { t: "Certificate", d: "Course aur final test complete karke certificate paayein." },
+  { t: "Enquiry", d: "Tell us your course and preferred time by call, WhatsApp or the form." },
+  { t: "Free Demo Class", d: "Attend a free class and see the trainer and lab." },
+  { t: "Admission", d: "Pick your batch and take admission with simple documents." },
+  { t: "Certificate", d: "Complete the course and final test to get your certificate." },
 ];
 
 export function Process() {
   return (
     <section aria-labelledby="process-title" className="section">
       <div className="container-x">
-        <SectionHeading id="process-title" eyebrow="Process" title="Admission Kaise Lein?" />
+        <SectionHeading id="process-title" eyebrow="Process" title="How to Get Admission" />
         <ol className="relative grid gap-6 md:grid-cols-4 md:gap-6">
           {/* Gradient line: vertical on mobile, horizontal on desktop */}
           <span className="process-line absolute bottom-6 left-[22px] top-6 w-1 rounded-full md:bottom-auto md:left-[12.5%] md:right-[12.5%] md:top-[26px] md:h-1 md:w-auto" aria-hidden="true" />

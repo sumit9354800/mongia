@@ -23,7 +23,7 @@ export function Footer() {
             <span className="font-heading text-lg font-bold leading-tight">{S.name}</span>
           </Link>
           <p className="mt-3 max-w-xs text-[15px] text-white/75">
-            {S.tagline}. {S.address.locality}, {S.address.city} mein practical computer training.
+            {S.tagline}. {S.address.locality}, {S.address.city} — practical computer training.
           </p>
           <ul className="mt-4 flex gap-2" aria-label="Social media">
             {S.social.map((s) => {

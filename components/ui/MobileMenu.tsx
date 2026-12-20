@@ -52,7 +52,7 @@ export function MobileMenu() {
       <button
         type="button"
         onClick={open}
-        aria-label="Menu kholein"
+        aria-label="Open menu"
         aria-haspopup="dialog"
         aria-controls="mobile-menu"
         className="flex size-11 items-center justify-center rounded-full border-2 border-current md:hidden"
@@ -68,7 +68,7 @@ export function MobileMenu() {
             <button
               type="button"
               onClick={close}
-              aria-label="Menu band karein"
+              aria-label="Close menu"
               className="flex size-11 items-center justify-center rounded-full bg-white/10"
             >
               <XIcon />
@@ -97,7 +97,7 @@ export function MobileMenu() {
             </ul>
           </nav>
           <Link href={enquireHref("demo")} onClick={close} className="btn btn-cta mt-auto w-full">
-            Free Demo Book Karein
+            Book a Free Demo
           </Link>
         </div>
       </dialog>

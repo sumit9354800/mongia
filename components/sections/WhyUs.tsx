@@ -3,19 +3,19 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AwardIcon, BriefcaseIcon, CalendarIcon, MonitorIcon, UsersIcon, WrenchIcon } from "@/components/icons";
 
 const FEATURES = [
-  { t: "Experienced Trainers", d: "Industry experience wale trainers jo aasaan Hinglish mein samjhate hain.", I: UsersIcon },
-  { t: "1 Student 1 Computer", d: "Practical ke time har student ko apna alag computer milta hai.", I: MonitorIcon },
-  { t: "Practical Training", d: "Theory kam, haath se kaam zyada — real assignments aur projects.", I: WrenchIcon },
-  { t: "Certificate on Completion", d: "Course aur final test complete karne par institute certificate.", I: AwardIcon },
-  { t: "Flexible Batches", d: "Morning, Evening aur Weekend batches — apni suvidha se chunein.", I: CalendarIcon },
-  { t: "Placement Guidance", d: "Resume, interview preparation aur job openings mein guidance.", I: BriefcaseIcon },
+  { t: "Experienced Trainers", d: "Trainers with industry experience who explain things in simple language.", I: UsersIcon },
+  { t: "1 Student 1 Computer", d: "Every student gets their own computer during practicals.", I: MonitorIcon },
+  { t: "Practical Training", d: "Less theory, more hands-on work — real assignments and projects.", I: WrenchIcon },
+  { t: "Certificate on Completion", d: "Get an institute certificate after completing the course and final test.", I: AwardIcon },
+  { t: "Flexible Batches", d: "Morning, Evening and Weekend batches — choose what suits you.", I: CalendarIcon },
+  { t: "Placement Guidance", d: "Guidance on resumes, interview preparation and job openings.", I: BriefcaseIcon },
 ];
 
 export function WhyUs({ showAbout = true }: { showAbout?: boolean }) {
   return (
     <section aria-labelledby="why-title" className="section on-dark bg-dark text-white">
       <div className="container-x">
-        <SectionHeading id="why-title" eyebrow="Why Us" title="Kyun Choose Karein Hume?" dark />
+        <SectionHeading id="why-title" eyebrow="Why Us" title="Why Choose Us?" dark />
         {showAbout ? (
           <p className="reveal -mt-4 mb-10 max-w-3xl text-lg text-white/85 md:mx-auto md:mb-12 md:text-center">{SITE_CONFIG.about}</p>
         ) : null}

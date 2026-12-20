@@ -30,7 +30,7 @@ export function MapFacade({ embedUrl, title }: { embedUrl: string; title: string
             <MapPinIcon size={28} />
           </span>
           <span className="rounded-full bg-white px-4 py-2 font-heading text-sm font-semibold shadow">
-            Map dekhne ke liye tap karein
+            Tap to view the map
           </span>
         </button>
       )}

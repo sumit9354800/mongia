@@ -9,14 +9,14 @@ import { CtaBand } from "@/components/ui/CtaBand";
 
 export const metadata = pageMetadata({
   title: "About Us",
-  description: `${SITE_CONFIG.name} ke baare mein — experienced trainers, 1 student 1 computer, practical training aur flexible batches, ${SITE_CONFIG.seoCity}.`,
+  description: `${SITE_CONFIG.name} — experienced trainers, one computer per student, practical training and flexible batches, ${SITE_CONFIG.seoCity}.`,
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="Hamare Baare Mein" subtitle={SITE_CONFIG.about} crumbs={[{ name: "About", path: "/about" }]} />
+      <PageHero title="About Us" subtitle={SITE_CONFIG.about} crumbs={[{ name: "About", path: "/about" }]} />
       <Stats />
       <WhyUs showAbout={false} />
       <Process />

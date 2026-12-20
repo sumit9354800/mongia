@@ -3,6 +3,10 @@
 Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS v4. Every route is fully static.
 **All editable content lives in `content/site.ts`.**
 
+## Language
+
+All copy is in English. Hinglish is kept only in the brand tagline ("Computer Seekho, Career Banao") and the "Namaste!" greeting in WhatsApp messages. Edit any text in `content/site.ts` or in the page/section components.
+
 ## Pages
 
 | URL | Content |
