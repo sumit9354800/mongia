@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────────────────────── */
+@theme {
+  --color-brand-red: #e5352b;
+  --color-brand-orange: #f7941d;
+  --color-brand-yellow: #ffe600;
+  --color-dark: #1b1b1f;
+  --color-dark-2: #26262c;
+  --color-cream: #fff8ee;
+  --color-cta-from: #c2410c;
+  --color-cta-to: #b91c1c;
+  --color-ink-muted: #4b4b55; /* 8.4:1 on white, 7.9:1 on cream */
+
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.125rem;
+  --shadow-m: 6px 6px 0 #1b1b1f;
+  --shadow-m-dark: 6px 6px 0 rgba(255, 230, 0, 0.25);
+}
+
+:root {
+  --brand-gradient: linear-gradient(135deg, #e5352b, #f7941d, #ffe600);
+  --cta-gradient: linear-gradient(135deg, #c2410c, #b91c1c);
+  --header-h: 64px;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+/* NOTE: no `scroll-behavior: smooth` on purpose — page links open the new page
+   instantly at the top instead of visibly scrolling. */
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip;
+  background: #fff;
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+/* Space so the floating mobile nav never covers the end of the page.
+   It sits inside the (dark) footer, so there is no white strip. */
+.footer-end { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) {
+  .footer-end { padding-bottom: 0; }
+}
+@media (min-width: 1024px) {
+  body { font-size: 1.0625rem; }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.08; }
+.h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 700; }
+.h3 { font-size: 1.25rem; font-weight: 600; }
+@media (min-width: 1024px) { .h3 { font-size: 1.375rem; } }
+
+input, select, textarea, button { font: inherit; }
+input, select, textarea { font-size: 16px; }
+
+/* Consistent vertical rhythm: tighter on phones */
+.section { padding-block: 3rem; }
+@media (min-width: 768px) { .section { padding-block: 5rem; } }
+
+/* Page enter (client-side navigations only — never on first load, so LCP is untouched) */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.page-enter { animation: page-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Visible focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-cta-from);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-brand-yellow);
+}
+
+/* ─── Reusable pieces ───────────────────────────────────────────────────── */
+@utility bg-cta {
+  background-image: var(--cta-gradient);
+}
+@utility bg-brand {
+  background-image: var(--brand-gradient);
+}
+@utility text-gradient {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) { padding-inline: 1.5rem; }
+}
+
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-cta { background-image: var(--cta-gradient); color: #fff; }
+.btn-outline-light { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7); color: #fff; }
+.btn-outline-dark { box-shadow: inset 0 0 0 2px var(--color-dark); color: var(--color-dark); background: #fff; }
+.btn:active { transform: scale(0.97); }
+
+.card {
+  background: #fff;
+  border: 2px solid var(--color-dark);
+  border-radius: var(--radius-card);
+  box-shadow: 4px 4px 0 var(--color-dark);
+  transition: transform 0.25s ease;
+}
+@media (min-width: 768px) {
+  .card { box-shadow: var(--shadow-m); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover { transform: translate(-3px, -3px); }
+  .btn:hover { transform: translateY(-2px); }
+}
+
+}
+
+/* Section heading ring accent */
+.ring-accent { flex-shrink: 0; }
+
+/* ─── Scroll reveal ──────────────────────────────────────────────────────
+   Visible by default. Only when <html class="js"> (set by an inline script)
+   do .reveal elements start hidden; RevealObserver adds .is-visible. */
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ─── Hero decorations ──────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-a { animation: float 5s ease-in-out infinite; }
+.float-b { animation: float 6s ease-in-out 1s infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 60s linear infinite; transform-origin: center; }
+
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+
+/* ─── WhatsApp pulse ring ───────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.wa-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  animation: pulse-ring 2s ease-out infinite;
+  z-index: -1;
+}
+
+/* ─── Mobile floating pill nav ──────────────────────────────────────────── */
+.bnav {
+  transform: translateX(-50%);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* Hide the floating nav while the on-screen keyboard is likely open */
+html:has(:is(input, textarea, select):focus) .bnav {
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  pointer-events: none;
+}
+.bnav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.65);
+  padding-inline: 10px;
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.bnav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--cta-gradient);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 350ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.bnav-item[aria-current="page"] { color: #fff; }
+.bnav-item[aria-current="page"]::before { opacity: 1; transform: scale(1); }
+.bnav-item:focus-visible { outline: 2px solid var(--color-brand-yellow); outline-offset: 2px; }
+
+.bnav-label-wrap {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  transition: max-width 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bnav-label {
+  display: inline-block;
+  padding-left: 6px;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 350ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bnav-item[aria-current="page"] .bnav-label-wrap { max-width: 80px; }
+.bnav-item[aria-current="page"] .bnav-label { opacity: 1; transform: translateX(0); }
+
+@keyframes icon-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.bnav-item[aria-current="page"] .bnav-icon { animation: icon-pop 350ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ─── Header ────────────────────────────────────────────────────────────── */
+.site-header {
+  height: var(--header-h);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+@media (min-width: 768px) {
+  :root { --header-h: 72px; }
+}
+/* Default (course pages, 404, no-JS): solid white header with dark text */
+.site-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(27, 27, 31, 0.08);
+  color: var(--color-dark);
+}
+/* Home page with JS, at the top: transparent over the dark hero, light text */
+html.js:has(#home) .site-header[data-scrolled="false"] {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: #fff;
+}
+html.js:has(#home) .site-header[data-scrolled="false"] :focus-visible { outline-color: var(--color-brand-yellow); }
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 3px;
+  background-image: var(--brand-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ─── Mobile menu (native <dialog> sheet) ───────────────────────────────── */
+dialog.menu-sheet {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(86vw, 360px);
+  max-width: none;
+  border: 0;
+  padding: 0;
+  background: var(--color-dark);
+  color: #fff;
+}
+dialog.menu-sheet[open] { animation: sheet-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+dialog.menu-sheet::backdrop { background: rgba(10, 10, 12, 0.6); }
+@keyframes sheet-in { from { transform: translateX(100%); } }
+
+/* ─── Course filter ─────────────────────────────────────────────────────── */
+[data-course-card][data-hidden="true"] { display: none; }
+
+/* ─── FAQ accordion (grid rows 0fr → 1fr) ───────────────────────────────── */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.js .faq-panel[data-open="false"] { grid-template-rows: 0fr; }
+.faq-panel > div { overflow: hidden; }
+.faq-chevron { transition: transform 0.3s ease; }
+[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+
+/* ─── Reviews scroller ──────────────────────────────────────────────────── */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.snap-row > * { scroll-snap-align: start; }
+
+/* ─── Gallery ───────────────────────────────────────────────────────────── */
+.masonry { columns: 2; column-gap: 1rem; }
+@media (min-width: 1024px) { .masonry { columns: 3; } }
+.masonry > * { break-inside: avoid; margin-bottom: 1rem; }
+
+dialog.lightbox {
+  max-width: min(92vw, 960px);
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  margin: auto;
+}
+dialog.lightbox::backdrop { background: rgba(10, 10, 12, 0.88); }
+html.scroll-lock { overflow: hidden; }
+
+/* ─── Map facade pattern ────────────────────────────────────────────────── */
+.map-pattern {
+  background-color: #eef0ea;
+  background-image:
+    linear-gradient(28deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%),
+    linear-gradient(-62deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%),
+    linear-gradient(90deg, rgba(27, 27, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(27, 27, 31, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 78% 22%, #cfe8c6 0 14%, transparent 15%),
+    radial-gradient(circle at 18% 80%, #cde3f2 0 12%, transparent 13%);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+}
+
+/* ─── Learning process line ─────────────────────────────────────────────── */
+.process-line { background-image: var(--brand-gradient); }
+
+/* ─── Reduced motion: switch everything off ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .wa-pulse::before { display: none; }
+}
