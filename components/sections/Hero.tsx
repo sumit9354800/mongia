@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/content/site";
 import { enquireHref } from "@/lib/nav";
 import { AwardIcon, CheckIcon, MonitorIcon, UsersIcon, WrenchIcon } from "@/components/icons";
 
 /**
- * Hero — dark, image-free. The H1 is the LCP element: it is never hidden,
+ * Hero — dark, with a preloaded photo. The H1 is never hidden,
  * delayed or animated. Decorations are pure CSS/SVG (aria-hidden).
  */
 export function Hero() {
@@ -38,7 +39,7 @@ export function Hero() {
       </svg>
       <div className="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(229,53,43,.28),transparent_70%)]" aria-hidden="true" />
 
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+      <div className="container-x relative grid items-center gap-10 md:gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium md:px-4 md:py-2 md:text-sm">
             <span className="size-2 shrink-0 rounded-full bg-brand-yellow" aria-hidden="true" />
@@ -79,40 +80,28 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Monitor card (pure CSS/SVG) */}
-        <div className="relative mx-auto hidden w-full max-w-md md:block lg:max-w-none" aria-hidden="true">
-          <div className="relative rounded-[20px] border border-white/10 bg-dark-2 p-4 shadow-[var(--shadow-m-dark)]">
-            <div className="flex items-center gap-1.5 pb-3">
-              <span className="size-3 rounded-full bg-brand-red" />
-              <span className="size-3 rounded-full bg-brand-orange" />
-              <span className="size-3 rounded-full bg-brand-yellow" />
-              <span className="ml-3 text-xs text-white/50">mongia-lab.py</span>
-            </div>
-            <div className="space-y-2.5 rounded-xl bg-[#111114] p-4 font-mono text-[13px] leading-relaxed sm:text-sm">
-              <p><span className="text-brand-orange">def</span> <span className="text-brand-yellow">career</span>(skill):</p>
-              <p className="pl-5"><span className="text-brand-orange">if</span> skill == <span className="text-[#9be9a8]">&quot;practical&quot;</span>:</p>
-              <p className="pl-10"><span className="text-brand-orange">return</span> <span className="text-[#9be9a8]">&quot;Job Ready ✓&quot;</span></p>
-              <p className="pt-2 text-white/45"># Tally · Excel · Python · Web</p>
-              <p className="flex items-center gap-1 text-white/85">
-                &gt;&gt;&gt; career(<span className="text-[#9be9a8]">&quot;practical&quot;</span>)
-                <span className="caret inline-block h-4 w-2 bg-brand-yellow" />
-              </p>
-              <div className="grid grid-cols-3 gap-2 pt-3">
-                <span className="h-2 rounded-full bg-brand-red/80" />
-                <span className="h-2 rounded-full bg-brand-orange/80" />
-                <span className="h-2 rounded-full bg-brand-yellow/80" />
-              </div>
-            </div>
-            <div className="mx-auto mt-4 h-3 w-24 rounded-b-xl bg-white/10" />
+        {/* Hero photo with floating badges. The H1 stays the LCP element on phones;
+            the photo is preloaded so it appears together with the text. */}
+        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative aspect-[2/1] overflow-hidden rounded-[22px] border-2 border-white/15 shadow-[var(--shadow-m-dark)] md:aspect-[4/3] lg:aspect-[6/7]">
+            <Image
+              src={S.photos.hero.src}
+              alt={S.photos.hero.alt}
+              fill
+              preload
+              sizes="(min-width: 1200px) 520px, (min-width: 1024px) 44vw, (min-width: 448px) 448px, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" aria-hidden="true" />
           </div>
 
-          <div className="float-a absolute -left-3 -top-5 flex items-center gap-2 rounded-2xl bg-brand-yellow px-4 py-2.5 text-dark shadow-[var(--shadow-m)] sm:-left-6">
+          <div className="float-a absolute -left-2 -top-4 flex items-center gap-2 rounded-2xl bg-brand-yellow px-3.5 py-2 text-dark shadow-[var(--shadow-m)] sm:-left-6 sm:px-4 sm:py-2.5" aria-hidden="true">
             <UsersIcon size={20} />
             <span className="font-heading text-sm font-bold">
               {studentsStat ? `${studentsStat.value}${studentsStat.suffix}` : "500+"} Students
             </span>
           </div>
-          <div className="float-b absolute -bottom-5 -right-2 flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-dark shadow-[var(--shadow-m)] sm:-right-5">
+          <div className="float-b absolute -bottom-4 -right-1 flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-dark shadow-[var(--shadow-m)] sm:-right-5 sm:px-4 sm:py-2.5" aria-hidden="true">
             <MonitorIcon size={20} className="text-cta-from" />
             {/* [Certified] — use only if true */}
             <span className="font-heading text-sm font-bold">Certificate on Completion</span>

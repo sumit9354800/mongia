@@ -7,6 +7,21 @@ Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS v4. Every route is 
 
 All copy is in English. Hinglish is kept only in the brand tagline ("Computer Seekho, Career Banao") and the "Namaste!" greeting in WhatsApp messages. Edit any text in `content/site.ts` or in the page/section components.
 
+## Photos
+
+The site uses photos in the hero, course cards, course pages, About section, home gallery strip,
+gallery page, reviews (student photos), contact page and the call-to-action band.
+
+Right now they are **free Unsplash stock photos, for testing only**. All of them are set in
+`content/site.ts`: `photos` (hero, about, cta, visit), each course's `image`, each testimonial's
+`photo` and the `gallery` list. To use your own photos:
+
+1. Put compressed JPG/WebP files (under 200 KB) in `public/photos/`.
+2. Replace the value with the local path, e.g. `image: "/photos/tally.jpg"`.
+3. For gallery photos also set the real `width` and `height`.
+
+Check that every test photo still loads with `npm run check-images`.
+
 ## Pages
 
 | URL | Content |
@@ -110,6 +125,6 @@ Set the security headers in your host's config, because `headers()` does not app
   - [ ] `social` links (`[PAGE]`, `[HANDLE]`, `[CHANNEL]`); delete any you don't use
 - [ ] **Testimonials:** replace with real student reviews (with permission). Don't add Review/Rating schema for them.
 - [ ] **Hero badges:** "500+ Students" comes from stats; "Certificate on Completion" should only appear if true.
-- [ ] **Gallery photos:** put compressed JPG/WebP (under 200 KB, about 1200px wide) in `public/gallery/` and set `src`, `width`, `height` on each item.
+- [ ] **All photos:** replace the Unsplash test photos with real photos of your institute (see Photos above). Use real student photos in reviews only with permission, or delete the `photo` lines.
 - [ ] **Map:** in Google Maps → Share → Embed a map, copy the `src` into `mapEmbedUrl`; put the place link in `mapLink`.
 - [ ] **Analytics (optional):** add it with `next/script strategy="lazyOnload"` (see the comment in `app/layout.tsx`).

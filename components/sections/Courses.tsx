@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/content/site";
 import { enquireHref } from "@/lib/nav";
@@ -37,38 +38,40 @@ export function Courses({ limit, filter = false, heading = true }: { limit?: num
             const Icon = COURSE_ICONS[c.icon];
             return (
               <li key={c.slug} data-course-card data-category={c.category} className="reveal">
-                <article className="card card-hover flex h-full flex-col p-4 md:p-6">
-                  <div className="flex items-start gap-3 md:block">
-                    <div className="flex items-start justify-between md:gap-3">
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-dark md:size-14">
-                        <Icon size={24} />
-                      </span>
-                      <span className="hidden items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-sm font-medium text-dark md:inline-flex">
-                        <ClockIcon size={15} />
-                        {c.duration}
-                      </span>
-                    </div>
-                    <div className="min-w-0 md:mt-5">
-                      <Title className="font-heading text-lg font-semibold leading-snug md:text-[1.375rem]">
-                        <Link href={`/courses/${c.slug}`} className="hover:underline md:no-underline">{c.name}</Link>
-                      </Title>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-sm text-ink-muted md:hidden">
-                        <ClockIcon size={14} /> {c.duration}
-                      </p>
-                    </div>
+                <article className="card card-hover flex h-full flex-col overflow-hidden">
+                  <div className="relative aspect-[2/1] bg-cream sm:aspect-[16/10]">
+                    <Image
+                      src={c.image}
+                      alt={`${c.name} course`}
+                      fill
+                      sizes="(min-width: 1200px) 380px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                      className="object-cover"
+                    />
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-dark shadow">
+                      <ClockIcon size={15} />
+                      {c.duration}
+                    </span>
                   </div>
-                  <p className="mt-3 flex-1 text-[15px] text-ink-muted md:mt-2 md:text-base">{c.short}</p>
-                  <div className="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:flex md:items-center md:gap-3">
-                    <Link href={enquireHref(c.slug)} className="btn btn-cta !min-h-11 !px-4 text-sm">
-                      Enquire Now
-                    </Link>
-                    <Link
-                      href={`/courses/${c.slug}`}
-                      className="btn btn-outline-dark !min-h-11 !px-4 text-sm md:!px-1 md:!shadow-none md:!bg-transparent md:text-cta-from"
-                    >
-                      Details<span className="sr-only">: {c.name} course</span>
-                      <ArrowRightIcon size={16} />
-                    </Link>
+                  <div className="relative flex flex-1 flex-col p-4 pt-8 md:p-6 md:pt-9">
+                    <span className="absolute -top-6 left-4 flex size-12 items-center justify-center rounded-full border-2 border-dark bg-brand-yellow text-dark md:left-6">
+                      <Icon size={22} />
+                    </span>
+                    <Title className="font-heading text-lg font-semibold leading-snug md:text-[1.375rem]">
+                      <Link href={`/courses/${c.slug}`} className="hover:underline">{c.name}</Link>
+                    </Title>
+                    <p className="mt-2 flex-1 text-[15px] text-ink-muted md:text-base">{c.short}</p>
+                    <div className="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:flex md:items-center md:gap-3">
+                      <Link href={enquireHref(c.slug)} className="btn btn-cta !min-h-11 !px-4 text-sm">
+                        Enquire Now
+                      </Link>
+                      <Link
+                        href={`/courses/${c.slug}`}
+                        className="btn btn-outline-dark !min-h-11 !px-4 text-sm md:!px-1 md:!shadow-none md:!bg-transparent md:text-cta-from"
+                      >
+                        Details<span className="sr-only">: {c.name} course</span>
+                        <ArrowRightIcon size={16} />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </li>

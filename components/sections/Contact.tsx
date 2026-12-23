@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SITE_CONFIG } from "@/content/site";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { MapFacade } from "@/components/ui/MapFacade";
@@ -41,6 +42,18 @@ export function Contact() {
           </div>
 
           <div className="flex flex-col gap-6">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] border-2 border-dark">
+              <Image
+                src={S.photos.visit.src}
+                alt={S.photos.visit.alt}
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full bg-white px-3.5 py-1.5 font-heading text-sm font-semibold text-dark shadow">
+                Visit us in {S.address.locality}
+              </span>
+            </div>
             <ul className="space-y-4">
               <li className="flex gap-4">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-dark">

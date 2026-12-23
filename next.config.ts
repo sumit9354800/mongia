@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Test photos come from Unsplash. Once all photos are local files in /public,
+    // you can delete this remotePatterns entry.
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

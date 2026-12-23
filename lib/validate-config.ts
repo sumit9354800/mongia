@@ -56,6 +56,7 @@ export function validateConfig(config: SiteConfig): void {
     req(c.fee, `${at}.fee`);
     req(c.short, `${at}.short`);
     req(c.long, `${at}.long`);
+    req(c.image, `${at}.image`);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug)) errors.push(`${at}.slug "${c.slug}" must be lowercase-with-hyphens.`);
     if (slugs.has(c.slug)) errors.push(`Duplicate course slug "${c.slug}".`);
     slugs.add(c.slug);
@@ -68,6 +69,8 @@ export function validateConfig(config: SiteConfig): void {
     if (longs.has(c.long)) errors.push(`Course "${c.slug}" has a duplicate long description (bad for SEO).`);
     longs.add(c.long);
   });
+
+  (["hero", "about", "cta", "visit"] as const).forEach((k) => req(config.photos[k].src, `photos.${k}.src`));
 
   config.gallery.forEach((g, i) => {
     req(g.alt, `gallery[${i}].alt`);

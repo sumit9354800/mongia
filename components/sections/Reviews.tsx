@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SITE_CONFIG } from "@/content/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ReviewsScroller } from "@/components/ui/ReviewsScroller";
@@ -28,9 +29,19 @@ export function Reviews() {
                   </p>
                   <blockquote className="mt-4 flex-1 text-dark">&ldquo;{t.text}&rdquo;</blockquote>
                   <figcaption className="mt-5 flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-brand-yellow font-heading font-bold text-dark" aria-hidden="true">
-                      {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "S"}
-                    </span>
+                    {t.photo ? (
+                      <Image
+                        src={t.photo}
+                        alt=""
+                        width={48}
+                        height={48}
+                        className="size-12 shrink-0 rounded-full border-2 border-brand-yellow object-cover"
+                      />
+                    ) : (
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-yellow font-heading font-bold text-dark" aria-hidden="true">
+                        {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "S"}
+                      </span>
+                    )}
                     <span>
                       <span className="block font-heading font-semibold">{t.name}</span>
                       <span className="block text-sm text-ink-muted">{t.course}</span>

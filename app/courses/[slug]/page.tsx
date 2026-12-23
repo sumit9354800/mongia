@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/content/site";
@@ -100,6 +101,15 @@ export default async function CoursePage({ params }: Props) {
       <section aria-labelledby="about-course" className="section">
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
+            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-[20px] border-2 border-dark shadow-[4px_4px_0_#1B1B1F] md:shadow-[var(--shadow-m)]">
+              <Image
+                src={course.image}
+                alt={`${course.name} course at ${S.name}`}
+                fill
+                sizes="(min-width: 1200px) 680px, (min-width: 1024px) 56vw, 100vw"
+                className="object-cover"
+              />
+            </div>
             <h2 id="about-course" className="h2 flex items-center gap-3">
               <RingAccent /> About this Course
             </h2>
@@ -149,14 +159,19 @@ export default async function CoursePage({ params }: Props) {
               const RIcon = COURSE_ICONS[r.icon];
               return (
                 <li key={r.slug}>
-                  <Link href={`/courses/${r.slug}`} className="card card-hover flex h-full flex-col p-6">
-                    <span className="flex size-12 items-center justify-center rounded-full bg-brand-yellow text-dark">
-                      <RIcon size={22} />
+                  <Link href={`/courses/${r.slug}`} className="card card-hover flex h-full flex-col overflow-hidden">
+                    <span className="relative block aspect-[2/1]">
+                      <Image src={r.image} alt="" fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                     </span>
-                    <span className="h3 mt-4 block">{r.name} Course</span>
+                    <span className="flex flex-1 flex-col p-5 md:p-6">
+                    <span className="flex size-11 items-center justify-center rounded-full bg-brand-yellow text-dark">
+                      <RIcon size={20} />
+                    </span>
+                    <span className="h3 mt-3 block">{r.name} Course</span>
                     <span className="mt-2 block flex-1 text-ink-muted">{r.short}</span>
                     <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-cta-from">
                       {r.duration} · View details <ArrowRightIcon size={16} />
+                    </span>
                     </span>
                   </Link>
                 </li>

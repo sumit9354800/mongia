@@ -23,6 +23,12 @@ export type CourseIcon =
   | "palette"
   | "keyboard";
 
+/** A photo: a full URL (testing) or a local file in /public, e.g. "/photos/lab.jpg". */
+export interface Photo {
+  src: string;
+  alt: string;
+}
+
 export interface Course {
   /** URL part: /courses/{slug}. Lowercase, hyphens only. */
   slug: string;
@@ -39,6 +45,8 @@ export interface Course {
   syllabus: string[];
   careerOptions: string[];
   icon: CourseIcon;
+  /** Cover photo for cards and the course page. */
+  image: string;
 }
 
 export interface Stat {
@@ -52,6 +60,8 @@ export interface Testimonial {
   course: string;
   text: string;
   rating: 1 | 2 | 3 | 4 | 5;
+  /** Optional square photo of the student (use only with their permission). */
+  photo?: string;
 }
 
 export interface Faq {
@@ -105,12 +115,26 @@ export interface SiteConfig {
   social: { label: "Facebook" | "Instagram" | "YouTube"; href: string }[];
   foundedYear: string;
   about: string;
+  /** Big photos used around the site. */
+  photos: { hero: Photo; about: Photo; cta: Photo; visit: Photo };
   stats: Stat[];
   courses: Course[];
   testimonials: Testimonial[];
   faqs: Faq[];
   gallery: GalleryItem[];
 }
+
+/*
+ * ── TEST PHOTOS ────────────────────────────────────────────────────────────
+ * All photos below are free stock photos from Unsplash (unsplash.com/license),
+ * used only for testing the design. Replace them with real photos of YOUR
+ * institute before going live:
+ *   1. Put compressed JPG/WebP files (< 200 KB) in /public/photos/
+ *   2. Change the value to the local path, e.g.  hero: { src: "/photos/hero.jpg", ... }
+ * Local photos are optimised automatically by next/image.
+ */
+const unsplash = (id: string, w = 1200, h?: number) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ""}&q=80`;
 
 export const SITE_CONFIG: SiteConfig = {
   name: "Mongia Computer Institute",
@@ -173,6 +197,13 @@ export const SITE_CONFIG: SiteConfig = {
   about:
     "Mongia Computer Institute in Janakpuri offers hands-on computer training for students, homemakers and working professionals. Our approach is simple: every student practises on their own computer, understands the concept and becomes job-ready. With small batches, experienced trainers and a friendly environment, we teach everything from basic computer skills to Tally, Excel, Python and Web Design in easy, simple language.",
 
+  photos: {
+    hero: { src: unsplash("1778489769184-45868633c527", 1200, 1400), alt: "Trainer guiding students on computers in a classroom" },
+    about: { src: unsplash("1569653402334-2e98fbaa80ee", 1200, 900), alt: "Students working on computers in a bright computer lab" },
+    cta: { src: unsplash("1519389950473-47ba0277781c", 1600, 900), alt: "" }, // decorative background
+    visit: { src: unsplash("1531482615713-2afd69097998", 1200, 750), alt: "A trainer and a student working together at a computer" },
+  },
+
   // Use only if true — misleading claims can cause legal and trust issues.
   stats: [
     { label: "Students Trained", value: 500, suffix: "+" }, // [500]
@@ -205,6 +236,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Office Assistant", "Data Entry Operator", "Receptionist", "CCC Exam (Govt. job eligibility)"],
       icon: "monitor",
+      image: unsplash("1516321318423-f06f85e504b3", 900, 600),
     },
     {
       slug: "ms-office",
@@ -226,6 +258,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Office Executive", "Back Office Assistant", "Admin Assistant", "Front Desk Executive"],
       icon: "fileText",
+      image: unsplash("1454165804606-c3d57bc86b40", 900, 600),
     },
     {
       slug: "advanced-excel",
@@ -248,6 +281,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["MIS Executive", "Data Analyst (entry level)", "Accounts Executive", "HR / Sales Coordinator"],
       icon: "table",
+      image: unsplash("1781246435700-afec19012b45", 900, 600),
     },
     {
       slug: "tally-prime-gst",
@@ -271,6 +305,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Accountant", "Tally Operator", "GST Assistant", "Billing Executive", "Your own bookkeeping work"],
       icon: "calculator",
+      image: unsplash("1709880945165-d2208c6ad2ec", 900, 600),
     },
     {
       slug: "web-designing",
@@ -294,6 +329,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Web Designer", "Front-end Developer (junior)", "Freelancer", "WordPress / Website Executive"],
       icon: "globe",
+      image: unsplash("1542831371-29b0f74f9713", 900, 600),
     },
     {
       slug: "python-programming",
@@ -317,6 +353,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Python Developer (junior)", "Automation / Scripting", "A start in Data Science", "College projects and internships"],
       icon: "code",
+      image: unsplash("1515879218367-8466d910aaa4", 900, 600),
     },
     {
       slug: "graphic-design",
@@ -339,6 +376,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Graphic Designer", "Social Media Designer", "DTP Operator", "Printing Press Designer", "Freelancer"],
       icon: "palette",
+      image: unsplash("1572044162444-ad60f128bdea", 900, 600),
     },
     {
       slug: "hindi-english-typing",
@@ -360,6 +398,7 @@ export const SITE_CONFIG: SiteConfig = {
       ],
       careerOptions: ["Typist / Steno (Govt. exams)", "Data Entry Operator", "Court / Office Typist", "Hindi Content Typist"],
       icon: "keyboard",
+      image: unsplash("1571171637578-41bc2dd41cd2", 900, 600),
     },
   ],
 
@@ -370,30 +409,35 @@ export const SITE_CONFIG: SiteConfig = {
       course: "Tally Prime + GST",
       text: "Tally entries felt really confusing at first, but the practical classes made everything clear. I now work at a CA office.",
       rating: 5,
+      photo: unsplash("1517487313006-d80558d7a5cb", 160, 160) + "&crop=faces", // test photo — replace or remove
     },
     {
       name: "[Student Name]",
       course: "Basic Computer (CCC Level)",
       text: "I learned computers at 45. Sir taught with so much patience — now I pay my bills online myself.",
       rating: 5,
+      photo: unsplash("1513258496099-48168024aec0", 160, 160) + "&crop=faces", // test photo — replace or remove
     },
     {
       name: "[Student Name]",
       course: "Advanced Excel",
       text: "The weekend batch is perfect for working people like me. After learning Pivot Tables and dashboards, my reporting time at work is cut in half.",
       rating: 5,
+      photo: unsplash("1571260899304-425eee4c7efc", 160, 160) + "&crop=faces", // test photo — replace or remove
     },
     {
       name: "[Student Name]",
       course: "Web Designing",
       text: "By the end of the course I had 3 websites live. I showed my portfolio and got my first freelance project.",
       rating: 5,
+      photo: unsplash("1637589308599-3478cc55510d", 160, 160) + "&crop=faces", // test photo — replace or remove
     },
     {
       name: "[Student Name]",
       course: "Hindi / English Typing",
       text: "I practised both Krutidev and Mangal here. The daily timed tests improved my speed very quickly.",
       rating: 5,
+      photo: unsplash("1765506255227-2feaa9bd58ec", 160, 160) + "&crop=faces", // test photo — replace or remove
     },
   ],
 
@@ -434,12 +478,14 @@ export const SITE_CONFIG: SiteConfig = {
 
   // Add real photos: put compressed JPG/WebP (< 200 KB) in /public/gallery and set src, width, height.
   gallery: [
-    { label: "Computer Lab", alt: "The institute's computer lab where every student gets a separate computer" },
-    { label: "Practical Class", alt: "A trainer teaching students during a practical class" },
-    { label: "Tally Batch", alt: "Students of the Tally Prime + GST batch" },
-    { label: "Certificate Day", alt: "Students receiving certificates after completing their course" },
-    { label: "Typing Practice", alt: "Students practising for a typing speed test" },
-    { label: "Reception", alt: "The institute's reception and enquiry desk" },
+    { label: "Computer Lab", alt: "Students working at computers in a bright computer lab", src: unsplash("1719159381981-1327b22aff9b", 900, 1125), width: 900, height: 1125 },
+    { label: "Practical Class", alt: "A trainer guiding students during a practical class", src: unsplash("1778489769184-45868633c527", 900, 900), width: 900, height: 900 },
+    { label: "Tally Batch", alt: "A student working on accounts with a calculator and laptop", src: unsplash("1772588627327-1eeddcf73c11", 900, 675), width: 900, height: 675 },
+    { label: "Certificate Day", alt: "A student holding a graduation cap after completing a course", src: unsplash("1495995424756-6a5a3f9e7543", 900, 1200), width: 900, height: 1200 },
+    { label: "Lab Setup", alt: "A room filled with computer monitors ready for class", src: unsplash("1643199187247-b3b6009bf0bb", 900, 900), width: 900, height: 900 },
+    { label: "Group Learning", alt: "Students learning together in a classroom", src: unsplash("1758270704763-22072a90d3b6", 900, 675), width: 900, height: 675 },
+    { label: "Coding Practice", alt: "A laptop screen showing colourful code", src: unsplash("1607799279861-4dd421887fb3", 900, 1125), width: 900, height: 1125 },
+    { label: "Design Class", alt: "A student using a drawing tablet with colour swatches", src: unsplash("1572044162444-ad60f128bdea", 900, 675), width: 900, height: 675 },
   ],
 };
 

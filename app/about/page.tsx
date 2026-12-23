@@ -2,6 +2,7 @@ import { SITE_CONFIG } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { Stats } from "@/components/sections/Stats";
+import { AboutSplit } from "@/components/sections/AboutSplit";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Process } from "@/components/sections/Process";
 import { Reviews } from "@/components/sections/Reviews";
@@ -16,7 +17,12 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About Us" subtitle={SITE_CONFIG.about} crumbs={[{ name: "About", path: "/about" }]} />
+      <PageHero
+        title="About Us"
+        subtitle={`Practical computer training in ${SITE_CONFIG.address.locality}, ${SITE_CONFIG.address.city} — for students, homemakers and working professionals.`}
+        crumbs={[{ name: "About", path: "/about" }]}
+      />
+      <AboutSplit link={false} />
       <Stats />
       <WhyUs showAbout={false} />
       <Process />
