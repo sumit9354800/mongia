@@ -7,6 +7,18 @@ Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS v4. Every route is 
 
 All copy is in English. Hinglish is kept only in the brand tagline ("Computer Seekho, Career Banao") and the "Namaste!" greeting in WhatsApp messages. Edit any text in `content/site.ts` or in the page/section components.
 
+## Design
+
+The layout follows a modern ed-tech style: gradient hero with a photo collage, a tabbed
+"most popular course" card, a career-domains band, an impact-numbers bento grid, trainers,
+founder's message and photo testimonials. Course pages have a dark hero, highlight cards,
+a curriculum accordion, tools, a certificate preview, trainers, reviews and FAQs.
+All of it uses the brand colours from the logo.
+
+New content in `content/site.ts`: `announcement` (top bar), `categories`, `trainers`,
+`founder`, and per course `tools`, `highlights` and `bestseller`. Trainer and founder entries
+are placeholders — replace them with your real team (photos only with permission).
+
 ## Photos
 
 The site uses photos in the hero, course cards, course pages, About section, home gallery strip,

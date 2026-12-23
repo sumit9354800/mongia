@@ -42,7 +42,7 @@ export function Contact() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] border-2 border-dark">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] border border-dark/10">
               <Image
                 src={S.photos.visit.src}
                 alt={S.photos.visit.alt}

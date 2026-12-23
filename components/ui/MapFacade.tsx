@@ -10,7 +10,7 @@ import { MapPinIcon } from "@/components/icons";
 export function MapFacade({ embedUrl, title }: { embedUrl: string; title: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border-2 border-dark shadow-[4px_4px_0_#1B1B1F] sm:aspect-[16/10] md:shadow-[var(--shadow-m)]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-dark/10 shadow-soft sm:aspect-[16/10]">
       {loaded ? (
         <iframe
           src={embedUrl}
@@ -26,7 +26,7 @@ export function MapFacade({ embedUrl, title }: { embedUrl: string; title: string
           onClick={() => setLoaded(true)}
           className="map-pattern absolute inset-0 flex flex-col items-center justify-center gap-3 text-dark"
         >
-          <span className="flex size-14 items-center justify-center rounded-full bg-cta text-white shadow-[var(--shadow-m)]">
+          <span className="flex size-14 items-center justify-center rounded-full bg-cta text-white shadow-soft">
             <MapPinIcon size={28} />
           </span>
           <span className="rounded-full bg-white px-4 py-2 font-heading text-sm font-semibold shadow">

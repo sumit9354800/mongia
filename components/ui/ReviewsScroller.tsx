@@ -16,7 +16,7 @@ export function ReviewsScroller({ targetId }: { targetId: string }) {
     }
   };
   const cls =
-    "flex size-12 items-center justify-center rounded-full border-2 border-dark bg-white text-dark shadow-[3px_3px_0_#1B1B1F]";
+    "flex size-12 items-center justify-center rounded-full border-2 border-dark bg-white text-dark shadow-soft";
   return (
     <div className="mt-4 hidden justify-center gap-3 md:flex">
       <button type="button" className={cls} onClick={() => scroll(-1)} aria-label="Previous reviews" aria-controls={targetId}>

@@ -24,7 +24,7 @@ export function FaqAccordion({ faqs, level = 3 }: { faqs: Faq[]; level?: 2 | 3 }
         const btnId = `faq-btn-${i}`;
         const panelId = `faq-panel-${i}`;
         return (
-          <li key={f.q} className="reveal overflow-hidden rounded-[16px] border-2 border-dark bg-white">
+          <li key={f.q} className="reveal overflow-hidden rounded-[16px] border border-dark/10 bg-white">
             <H className="font-heading text-[15px] font-semibold leading-snug md:text-lg">
               <button
                 id={btnId}

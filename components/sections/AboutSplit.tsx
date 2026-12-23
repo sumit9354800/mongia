@@ -13,7 +13,7 @@ export function AboutSplit({ link = true }: { link?: boolean }) {
     <section aria-labelledby="about-split-title" className="section">
       <div className="container-x grid items-center gap-8 md:gap-12 lg:grid-cols-2">
         <div className="reveal relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] border-2 border-dark shadow-[4px_4px_0_#1B1B1F] md:shadow-[var(--shadow-m)]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] border border-dark/10 shadow-soft">
             <Image
               src={S.photos.about.src}
               alt={S.photos.about.alt}
@@ -22,7 +22,7 @@ export function AboutSplit({ link = true }: { link?: boolean }) {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-4 right-4 rounded-2xl border-2 border-dark bg-brand-yellow px-4 py-2.5 font-heading text-dark shadow-[4px_4px_0_#1B1B1F]">
+          <div className="absolute -bottom-4 right-4 rounded-2xl border-2 border-dark bg-brand-yellow px-4 py-2.5 font-heading text-dark shadow-soft">
             <span className="block text-2xl font-bold leading-none">{S.stats[2]?.value ?? 10}+</span>
             <span className="text-sm font-semibold">Years of teaching</span>
           </div>

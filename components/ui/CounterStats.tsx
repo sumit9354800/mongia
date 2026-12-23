@@ -67,7 +67,7 @@ export function CounterStats({ stats }: { stats: Stat[] }) {
   return (
     <dl ref={ref} className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {stats.map((s, i) => (
-        <div key={s.label} className="flex flex-col-reverse rounded-[18px] border-2 border-dark bg-white px-3 py-4 text-center shadow-[4px_4px_0_#1B1B1F] md:px-4 md:py-5 md:shadow-[var(--shadow-m)]">
+        <div key={s.label} className="flex flex-col-reverse rounded-[18px] border border-dark/10 bg-white px-3 py-4 text-center shadow-soft md:px-4 md:py-5">
           <dt className="mt-1 text-sm font-medium text-ink-muted md:text-base">{s.label}</dt>
           <dd
             className="font-heading text-3xl font-bold tabular-nums text-dark md:text-4xl"

@@ -9,7 +9,7 @@ export function Fees() {
       <div className="container-x">
 
         {/* md+: table */}
-        <div className="reveal hidden overflow-hidden rounded-[20px] border-2 border-dark bg-white shadow-[var(--shadow-m)] md:block">
+        <div className="reveal hidden overflow-hidden rounded-[20px] border border-dark/10 bg-white shadow-soft md:block">
           <table className="w-full text-left">
             <caption className="sr-only">Course fees, duration and batches</caption>
             <thead className="bg-dark font-heading text-sm text-white">
@@ -50,7 +50,7 @@ export function Fees() {
         {/* mobile: stacked cards */}
         <ul className="grid gap-3 md:hidden">
           {courses.map((c) => (
-            <li key={c.slug} className="reveal flex items-center justify-between gap-3 rounded-[16px] border-2 border-dark bg-white p-4 shadow-[4px_4px_0_#1B1B1F]">
+            <li key={c.slug} className="reveal flex items-center justify-between gap-3 rounded-[16px] border border-dark/10 bg-white p-4 shadow-soft">
               <div className="min-w-0">
               <h2 className="font-heading text-base font-semibold leading-snug">
                 <Link href={`/courses/${c.slug}`}>{c.name}</Link>

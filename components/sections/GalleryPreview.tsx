@@ -17,7 +17,7 @@ export function GalleryPreview() {
             <li key={g.label} className={`reveal ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
               <Link
                 href="/gallery"
-                className="group relative block h-full overflow-hidden rounded-[18px] border-2 border-dark"
+                className="group relative block h-full overflow-hidden rounded-[18px] border border-dark/10"
               >
                 <Image
                   src={g.src as string}

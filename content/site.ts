@@ -47,6 +47,26 @@ export interface Course {
   icon: CourseIcon;
   /** Cover photo for cards and the course page. */
   image: string;
+  /** Software / tools taught — shown as chips. */
+  tools: string[];
+  /** Shows a "Bestseller" badge. */
+  bestseller?: boolean;
+  /** 4 short highlights for the course page "What makes it special" cards. */
+  highlights: { title: string; text: string }[];
+}
+
+export interface Trainer {
+  name: string;
+  role: string;
+  experience: string;
+  photo: string;
+}
+
+export interface CategoryInfo {
+  id: CourseCategory;
+  label: string;
+  blurb: string;
+  icon: CourseIcon;
 }
 
 export interface Stat {
@@ -117,6 +137,12 @@ export interface SiteConfig {
   about: string;
   /** Big photos used around the site. */
   photos: { hero: Photo; about: Photo; cta: Photo; visit: Photo };
+  /** Thin announcement bar at the very top of every page. */
+  announcement: { text: string; linkLabel: string };
+  categories: CategoryInfo[];
+  /** Trainers / mentors. Placeholders — replace with your real team (with permission). */
+  trainers: Trainer[];
+  founder: { name: string; title: string; photo: string; message: string[] };
   stats: Stat[];
   courses: Course[];
   testimonials: Testimonial[];
@@ -204,6 +230,36 @@ export const SITE_CONFIG: SiteConfig = {
     visit: { src: unsplash("1531482615713-2afd69097998", 1200, 750), alt: "A trainer and a student working together at a computer" },
   },
 
+  announcement: { text: "Admissions open — new batch starts January 2027", linkLabel: "Book a free demo" },
+
+  categories: [
+    { id: "basic", label: "Basic Computer & Office", blurb: "Start from zero: Windows, MS Office, internet and CCC.", icon: "monitor" },
+    { id: "accounting", label: "Accounting & Excel", blurb: "Tally Prime, GST and Advanced Excel for office jobs.", icon: "calculator" },
+    { id: "design", label: "Web & Graphic Design", blurb: "Websites, logos, posters and social media design.", icon: "palette" },
+    { id: "programming", label: "Programming", blurb: "Python, logic building and automation projects.", icon: "code" },
+    { id: "typing", label: "Hindi & English Typing", blurb: "Speed and accuracy for Govt. exam typing tests.", icon: "keyboard" },
+  ],
+
+  // [TRAINERS] — placeholders with stock photos. Replace with your real team (with permission).
+  trainers: [
+    { name: "[Trainer Name]", role: "Tally & GST Trainer", experience: "[12]+ years", photo: unsplash("1598096969068-7f52cac10c83", 400, 400) + "&crop=faces" },
+    { name: "[Trainer Name]", role: "Excel & MS Office Trainer", experience: "[8]+ years", photo: unsplash("1517487313006-d80558d7a5cb", 400, 400) + "&crop=faces" },
+    { name: "[Trainer Name]", role: "Web Design & Python Trainer", experience: "[6]+ years", photo: unsplash("1513258496099-48168024aec0", 400, 400) + "&crop=faces" },
+    { name: "[Trainer Name]", role: "Graphic Design Trainer", experience: "[7]+ years", photo: unsplash("1604177091072-b7b677a077f6", 400, 400) + "&crop=faces" },
+  ],
+
+  // [FOUNDER] — replace name, photo and message.
+  founder: {
+    name: "[Founder Name]",
+    title: "Founder & Director",
+    photo: unsplash("1637589308599-3478cc55510d", 700, 800) + "&crop=faces",
+    message: [
+      "When we started Mongia Computer Institute, our goal was simple: make computer skills easy for everyone in Janakpuri — students, homemakers and working people alike.",
+      "We believe you learn a computer by using it, not by reading about it. That is why every student gets their own computer, a small batch and a trainer who has time for their questions.",
+      "Come for a free demo class, see our lab and meet our trainers. We would love to be part of your career journey.",
+    ],
+  },
+
   // Use only if true — misleading claims can cause legal and trust issues.
   stats: [
     { label: "Students Trained", value: 500, suffix: "+" }, // [500]
@@ -237,6 +293,14 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Office Assistant", "Data Entry Operator", "Receptionist", "CCC Exam (Govt. job eligibility)"],
       icon: "monitor",
       image: unsplash("1516321318423-f06f85e504b3", 900, 600),
+      tools: ["Windows", "MS Word", "MS Excel", "PowerPoint", "Gmail", "UPI & DigiLocker"],
+      bestseller: true,
+      highlights: [
+        { title: "Zero to confident", text: "Built for first-time users — we start with the mouse and keyboard." },
+        { title: "CCC exam ready", text: "Syllabus follows the NIELIT CCC pattern with practice tests." },
+        { title: "Daily-life skills", text: "Online forms, UPI, DigiLocker and staying safe from fraud." },
+        { title: "Patient trainers", text: "Ideal for students, homemakers and senior citizens." },
+      ],
     },
     {
       slug: "ms-office",
@@ -259,6 +323,13 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Office Executive", "Back Office Assistant", "Admin Assistant", "Front Desk Executive"],
       icon: "fileText",
       image: unsplash("1454165804606-c3d57bc86b40", 900, 600),
+      tools: ["MS Word", "MS Excel", "PowerPoint", "Outlook", "Google Docs", "Google Sheets"],
+      highlights: [
+        { title: "Office-ready in 2 months", text: "The exact Word, Excel and PowerPoint skills offices expect." },
+        { title: "Real assignments", text: "Quotations, invoices and reports for your portfolio." },
+        { title: "Mail merge & shortcuts", text: "Do hours of work in minutes." },
+        { title: "Google Workspace too", text: "Docs, Sheets and Drive basics included." },
+      ],
     },
     {
       slug: "advanced-excel",
@@ -282,6 +353,14 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["MIS Executive", "Data Analyst (entry level)", "Accounts Executive", "HR / Sales Coordinator"],
       icon: "table",
       image: unsplash("1781246435700-afec19012b45", 900, 600),
+      tools: ["MS Excel", "Pivot Tables", "XLOOKUP", "Power Query", "Charts", "Macros"],
+      bestseller: true,
+      highlights: [
+        { title: "Work on real data", text: "Practise every formula on real company-style datasets." },
+        { title: "Build an MIS dashboard", text: "Interactive dashboards with Pivot Tables and Slicers." },
+        { title: "Automate the boring stuff", text: "Power Query and basic Macros." },
+        { title: "Weekend batch", text: "Designed around working professionals." },
+      ],
     },
     {
       slug: "tally-prime-gst",
@@ -306,6 +385,14 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Accountant", "Tally Operator", "GST Assistant", "Billing Executive", "Your own bookkeeping work"],
       icon: "calculator",
       image: unsplash("1709880945165-d2208c6ad2ec", 900, 600),
+      tools: ["Tally Prime", "GST Portal", "E-way Bill", "MS Excel", "Payroll", "TDS"],
+      bestseller: true,
+      highlights: [
+        { title: "100% practical entries", text: "Every voucher type practised in Tally Prime." },
+        { title: "GST from invoice to return", text: "GST invoices, ITC, GSTR-1 and GSTR-3B data." },
+        { title: "Full-year project", text: "Complete a full year of books for a business." },
+        { title: "Job-focused", text: "Skills accountants and CA offices hire for." },
+      ],
     },
     {
       slug: "web-designing",
@@ -330,6 +417,14 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Web Designer", "Front-end Developer (junior)", "Freelancer", "WordPress / Website Executive"],
       icon: "globe",
       image: unsplash("1542831371-29b0f74f9713", 900, 600),
+      tools: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "Bootstrap", "Figma"],
+      bestseller: true,
+      highlights: [
+        { title: "Build 3–4 live websites", text: "Finish with a real portfolio you can show clients." },
+        { title: "Mobile-first design", text: "Layouts that look great on every screen." },
+        { title: "Go live yourself", text: "Domain, hosting and basic SEO covered." },
+        { title: "Freelance-ready", text: "Skills to take on your first paid project." },
+      ],
     },
     {
       slug: "python-programming",
@@ -354,6 +449,13 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Python Developer (junior)", "Automation / Scripting", "A start in Data Science", "College projects and internships"],
       icon: "code",
       image: unsplash("1515879218367-8466d910aaa4", 900, 600),
+      tools: ["Python 3", "VS Code", "Jupyter", "OpenPyXL", "Git basics"],
+      highlights: [
+        { title: "No coding background needed", text: "Logic building from the very first class." },
+        { title: "Weekly mini programs", text: "Practise small programs every week." },
+        { title: "Real projects", text: "Quiz game, student records and Excel automation." },
+        { title: "Great for Class 11–12 & BCA", text: "Directly helps your school or college syllabus." },
+      ],
     },
     {
       slug: "graphic-design",
@@ -377,6 +479,13 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Graphic Designer", "Social Media Designer", "DTP Operator", "Printing Press Designer", "Freelancer"],
       icon: "palette",
       image: unsplash("1572044162444-ad60f128bdea", 900, 600),
+      tools: ["Photoshop", "CorelDRAW", "Illustrator", "Canva"],
+      highlights: [
+        { title: "Client-style briefs", text: "Every module ends with a real design brief." },
+        { title: "Print-ready files", text: "Visiting cards, brochures and flex designs." },
+        { title: "Social media designs", text: "Fast posts and reel covers in Canva." },
+        { title: "Portfolio you can share", text: "A Behance-ready portfolio by the end." },
+      ],
     },
     {
       slug: "hindi-english-typing",
@@ -399,6 +508,13 @@ export const SITE_CONFIG: SiteConfig = {
       careerOptions: ["Typist / Steno (Govt. exams)", "Data Entry Operator", "Court / Office Typist", "Hindi Content Typist"],
       icon: "keyboard",
       image: unsplash("1571171637578-41bc2dd41cd2", 900, 600),
+      tools: ["English Typing", "Mangal (Inscript)", "Krutidev", "Unicode", "MS Word"],
+      highlights: [
+        { title: "Exam-focused", text: "Passages and timing like SSC, DSSSB and court tests." },
+        { title: "Daily timed tests", text: "Track speed and accuracy every day." },
+        { title: "Hindi + English", text: "Mangal and Krutidev layouts both covered." },
+        { title: "Short & effective", text: "Big results in just 2 months." },
+      ],
     },
   ],
 
@@ -489,11 +605,12 @@ export const SITE_CONFIG: SiteConfig = {
   ],
 };
 
-/** Category labels used by filter tabs. "typing" cards show under "All" and "Basic". */
-export const CATEGORY_TABS: { id: "all" | Exclude<CourseCategory, "typing">; label: string }[] = [
+/** Category labels used by the filter tabs on /courses. */
+export const CATEGORY_TABS: { id: "all" | CourseCategory; label: string }[] = [
   { id: "all", label: "All" },
   { id: "basic", label: "Basic" },
   { id: "accounting", label: "Accounting" },
   { id: "design", label: "Design" },
   { id: "programming", label: "Programming" },
+  { id: "typing", label: "Typing" },
 ];

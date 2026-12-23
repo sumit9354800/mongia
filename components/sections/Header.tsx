@@ -12,7 +12,19 @@ export function Header() {
   const S = SITE_CONFIG;
   return (
     <header id="site-header" className="site-header fixed inset-x-0 top-0 z-50" data-scrolled="false">
-      <div className="container-x flex h-full items-center justify-between gap-2">
+      {/* Announcement bar — slides away on scroll */}
+      <div className="flex h-[var(--bar-h)] items-center justify-center bg-brand-yellow px-3 text-dark">
+        <p className="truncate text-center text-[13px] font-medium md:text-sm">
+          <span className="hidden sm:inline">🎓 </span>
+          <span className="sm:hidden">New batch: {S.admissionsMonth}</span>
+          <span className="hidden sm:inline">{S.announcement.text}</span>
+          <span aria-hidden="true"> · </span>
+          <Link href={enquireHref("demo")} className="font-heading font-semibold underline underline-offset-2">
+            {S.announcement.linkLabel} →
+          </Link>
+        </p>
+      </div>
+      <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-2">
         <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 rounded-full">
           <Logo size={38} className="shrink-0" />
           <span className="truncate whitespace-nowrap font-heading text-[15px] font-bold leading-tight md:hidden">

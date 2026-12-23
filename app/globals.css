@@ -17,13 +17,18 @@
 
   --radius-card: 1.125rem;
   --shadow-m: 6px 6px 0 #1b1b1f;
+  --shadow-soft: 0 12px 32px -14px rgba(27, 27, 31, 0.22), 0 2px 6px -2px rgba(27, 27, 31, 0.06);
+  --shadow-lift: 0 22px 44px -18px rgba(27, 27, 31, 0.3);
+  --color-warm: #fff4e8;
   --shadow-m-dark: 6px 6px 0 rgba(255, 230, 0, 0.25);
 }
 
 :root {
   --brand-gradient: linear-gradient(135deg, #e5352b, #f7941d, #ffe600);
   --cta-gradient: linear-gradient(135deg, #c2410c, #b91c1c);
-  --header-h: 64px;
+  --bar-h: 34px;
+  --nav-h: 64px;
+  --header-h: calc(var(--bar-h) + var(--nav-h));
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
@@ -87,6 +92,35 @@ input, select, textarea { font-size: 16px; }
   outline-color: var(--color-brand-yellow);
 }
 
+/* ─── Gradient bands (hero, domains, course hero) ───────────────────────── */
+.band-hero {
+  background:
+    radial-gradient(60% 70% at 85% 20%, rgba(247, 148, 29, 0.35), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgba(229, 53, 43, 0.35), transparent 70%),
+    linear-gradient(135deg, #17171b 0%, #2a1310 50%, #5a1a0c 100%);
+}
+.band-deep {
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(247, 148, 29, 0.28), transparent 70%),
+    linear-gradient(135deg, #7c1d12 0%, #b91c1c 45%, #c2410c 100%);
+}
+/* Faint hexagon grid, like the reference — pure CSS, no image request */
+.hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66 0 50V18L28 2l28 16v32zm0 32L0 82V66l28-16 28 16v16z' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+.dot-pattern {
+  background-image: radial-gradient(rgba(27, 27, 31, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Tabs (featured courses): panels are all in the HTML; only the active one shows with JS */
+.js [data-tabpanel]:not([data-active="true"]) { display: none; }
+.tab-btn[aria-selected="true"], .tab-btn[aria-pressed="true"] { background-image: var(--cta-gradient); color: #fff; border-color: transparent; }
+
+/* Announcement bar slides away once the page is scrolled */
+.site-header { transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+.site-header[data-scrolled="true"] { transform: translateY(calc(-1 * var(--bar-h))); }
+
 /* ─── Reusable pieces ───────────────────────────────────────────────────── */
 @utility bg-cta {
   background-image: var(--cta-gradient);
@@ -131,16 +165,13 @@ input, select, textarea { font-size: 16px; }
 
 .card {
   background: #fff;
-  border: 2px solid var(--color-dark);
-  border-radius: var(--radius-card);
-  box-shadow: 4px 4px 0 var(--color-dark);
-  transition: transform 0.25s ease;
-}
-@media (min-width: 768px) {
-  .card { box-shadow: var(--shadow-m); }
+  border: 1px solid rgba(27, 27, 31, 0.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .card-hover:hover { transform: translate(-3px, -3px); }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
   .btn:hover { transform: translateY(-2px); }
 }
 
@@ -261,7 +292,7 @@ html:has(:is(input, textarea, select):focus) .bnav {
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 @media (min-width: 768px) {
-  :root { --header-h: 72px; }
+  :root { --nav-h: 72px; }
 }
 /* Default (course pages, 404, no-JS): solid white header with dark text */
 .site-header {
@@ -272,14 +303,14 @@ html:has(:is(input, textarea, select):focus) .bnav {
   color: var(--color-dark);
 }
 /* Home page with JS, at the top: transparent over the dark hero, light text */
-html.js:has(#home) .site-header[data-scrolled="false"] {
+html.js:has([data-dark-hero]) .site-header[data-scrolled="false"] {
   background-color: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: none;
   color: #fff;
 }
-html.js:has(#home) .site-header[data-scrolled="false"] :focus-visible { outline-color: var(--color-brand-yellow); }
+html.js:has([data-dark-hero]) .site-header[data-scrolled="false"] :focus-visible { outline-color: var(--color-brand-yellow); }
 
 .nav-link { position: relative; }
 .nav-link::after {
@@ -312,6 +343,9 @@ dialog.menu-sheet {
 dialog.menu-sheet[open] { animation: sheet-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
 dialog.menu-sheet::backdrop { background: rgba(10, 10, 12, 0.6); }
 @keyframes sheet-in { from { transform: translateX(100%); } }
+
+/* Native <details> accordions: hide the default marker */
+summary::-webkit-details-marker { display: none; }
 
 /* ─── Course filter ─────────────────────────────────────────────────────── */
 [data-course-card][data-hidden="true"] { display: none; }

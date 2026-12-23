@@ -7,7 +7,24 @@ import { enquireHref } from "@/lib/nav";
 import { courseSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { RingAccent } from "@/components/ui/SectionHeading";
-import { ArrowRightIcon, BriefcaseIcon, CalendarIcon, CheckIcon, ClockIcon, COURSE_ICONS } from "@/components/icons";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { Mentors } from "@/components/sections/Mentors";
+import { Reviews } from "@/components/sections/Reviews";
+import { Faq } from "@/components/sections/Faq";
+import { Logo } from "@/components/ui/Logo";
+import {
+  ArrowRightIcon,
+  AwardIcon,
+  BriefcaseIcon,
+  CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  COURSE_ICONS,
+  PhoneIcon,
+  SparkleIcon,
+  UsersIcon,
+} from "@/components/icons";
 
 export const dynamicParams = false;
 
@@ -35,6 +52,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const HIGHLIGHT_TINTS = [
+  "from-[#ffe9d6] to-[#ffd4b8]",
+  "from-[#fff6c7] to-[#ffe58a]",
+  "from-[#ffe0dc] to-[#ffc2b8]",
+  "from-[#f1ece6] to-[#e4dbd1]",
+];
+
 export default async function CoursePage({ params }: Props) {
   const { slug } = await params;
   const course = getCourse(slug);
@@ -42,94 +66,188 @@ export default async function CoursePage({ params }: Props) {
 
   const S = SITE_CONFIG;
   const Icon = COURSE_ICONS[course.icon];
+  const category = S.categories.find((c) => c.id === course.category);
   const related = S.courses
     .filter((c) => c.slug !== course.slug)
     .sort((a, b) => Number(b.category === course.category) - Number(a.category === course.category))
     .slice(0, 3);
 
+  const facts = [
+    { I: ClockIcon, l: "Duration", v: course.duration },
+    { I: CalendarIcon, l: "Batches", v: course.batches.join(" · ") },
+    { I: UsersIcon, l: "Mode", v: "Classroom" },
+    { I: AwardIcon, l: "Certificate", v: "Included" },
+  ];
+
   return (
     <>
-      <section aria-labelledby="course-title" className="bg-cream pb-10 pt-[calc(var(--header-h)+1rem)] md:pb-20 md:pt-[calc(var(--header-h)+1.5rem)]">
-        <div className="container-x">
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      <section
+        aria-labelledby="course-title"
+        data-dark-hero
+        className="band-hero on-dark relative overflow-hidden pb-12 pt-[calc(var(--header-h)+1rem)] text-white md:pb-20 md:pt-[calc(var(--header-h)+2rem)]"
+      >
+        <div className="hex-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="container-x relative">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted">
+            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
               <li><Link href="/" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Home</Link></li>
               <li aria-hidden="true">›</li>
               <li><Link href="/courses" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Courses</Link></li>
               <li aria-hidden="true">›</li>
-              <li aria-current="page" className="font-medium text-dark">{course.name}</li>
+              <li aria-current="page" className="font-medium text-white">{course.name}</li>
             </ol>
           </nav>
 
-          <div className="mt-4 grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-3 grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
             <div>
-              <span className="flex size-16 items-center justify-center rounded-full border-2 border-dark bg-brand-yellow text-dark">
-                <Icon size={30} />
-              </span>
-              <h1 id="course-title" className="h1 mt-5 text-dark">
-                {course.name} Course in <span className="text-cta-from">{S.seoCity}</span>
+              <div className="flex flex-wrap gap-2">
+                {course.bestseller ? (
+                  <span className="rounded-full bg-brand-yellow px-3 py-1 font-heading text-[13px] font-bold text-dark">★ Bestseller</span>
+                ) : null}
+                {category ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[13px] font-medium">
+                    <Icon size={14} /> {category.label}
+                  </span>
+                ) : null}
+              </div>
+              <h1 id="course-title" className="h1 mt-4 text-white">
+                {course.name} Course in <span className="text-gradient">{S.seoCity}</span>
               </h1>
-              <p className="mt-4 max-w-2xl text-lg text-ink-muted">{course.short}</p>
+              <p className="mt-4 max-w-2xl text-[17px] text-white/85 md:text-lg">{course.short}</p>
+
+              <dl className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {facts.map(({ I, l, v }) => (
+                  <div key={l} className="rounded-2xl border border-white/12 bg-white/8 p-3 backdrop-blur">
+                    <dt className="flex items-center gap-1.5 text-[12px] uppercase tracking-wider text-white/70">
+                      <I size={14} className="text-brand-yellow" /> {l}
+                    </dt>
+                    <dd className="mt-1 font-heading text-[15px] font-semibold leading-snug">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-7 grid gap-3 sm:flex">
+                <Link href={enquireHref(course.slug)} className="btn btn-cta">Book a Free Demo</Link>
+                <a href={`tel:${S.phoneTel}`} className="btn bg-white text-dark">
+                  <PhoneIcon size={18} /> Talk to a counsellor
+                </a>
+              </div>
             </div>
 
-            <aside className="card p-6" aria-label="Course summary">
-              <dl className="grid gap-4">
-                <div className="flex items-center gap-3">
-                  <ClockIcon size={22} className="text-cta-from" />
-                  <dt className="sr-only">Duration</dt>
-                  <dd><span className="font-semibold">Duration:</span> {course.duration}</dd>
+            <aside aria-label="Course summary" className="relative">
+              <div className="overflow-hidden rounded-[24px] bg-white text-dark shadow-[0_30px_60px_-20px_rgba(0,0,0,.55)]">
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={course.image}
+                    alt={`${course.name} course at ${S.name}`}
+                    fill
+                    preload
+                    sizes="(min-width: 1200px) 460px, (min-width: 1024px) 40vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 font-heading text-lg font-bold text-cta-from" aria-hidden="true">₹</span>
-                  <dt className="sr-only">Fee</dt>
-                  <dd><span className="font-semibold">Fee:</span> {course.fee} <span className="block text-sm text-ink-muted">{course.feeNote}</span></dd>
+                <div className="p-5">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-[13px] text-ink-muted">Course fee</p>
+                      <p className="font-heading text-2xl font-bold">{course.fee}</p>
+                    </div>
+                    <span className="rounded-full bg-cream px-3 py-1 text-[13px] font-medium">{course.feeNote}</span>
+                  </div>
+                  <div className="mt-4 flex items-center gap-3 border-t border-dark/10 pt-4">
+                    <div className="flex -space-x-3">
+                      {S.trainers.slice(0, 3).map((t, i) => (
+                        <span key={i} className="relative size-10 overflow-hidden rounded-full border-2 border-white">
+                          <Image src={t.photo} alt="" fill sizes="40px" className="object-cover" />
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-sm text-ink-muted">Taught by experienced, patient trainers</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <CalendarIcon size={22} className="text-cta-from" />
-                  <dt className="sr-only">Batches</dt>
-                  <dd><span className="font-semibold">Batches:</span> {course.batches.join(", ")}</dd>
-                </div>
-              </dl>
-              <Link href={enquireHref(course.slug)} className="btn btn-cta mt-6 w-full">
-                Book a Free Demo
-              </Link>
+              </div>
             </aside>
           </div>
         </div>
       </section>
 
+      {/* ── What makes it special ────────────────────────────────────────── */}
+      <section aria-labelledby="special-title" className="section dot-pattern bg-warm">
+        <div className="container-x">
+          <div className="mb-8 text-center md:mb-12">
+            <p className="mb-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-cta-from">Why this course</p>
+            <h2 id="special-title" className="h2">What Makes This Course Special</h2>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-6">
+            {course.highlights.map((h, i) => (
+              <li
+                key={h.title}
+                className={`reveal relative overflow-hidden rounded-[22px] bg-gradient-to-br p-6 shadow-soft ${HIGHLIGHT_TINTS[i % 4]} ${
+                  i === 0 || i === 3 ? "md:col-span-4" : "md:col-span-2"
+                }`}
+              >
+                <span className="flex size-10 items-center justify-center rounded-xl bg-white/80 font-heading font-bold text-cta-from">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 font-heading text-xl font-bold">{h.title}</h3>
+                <p className="mt-1.5 max-w-md text-dark/80">{h.text}</p>
+                {i === 0 ? (
+                  <SparkleIcon size={90} className="pointer-events-none absolute -bottom-4 -right-4 text-white/60" />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── About + curriculum + tools ───────────────────────────────────── */}
       <section aria-labelledby="about-course" className="section">
-        <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="container-x grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
           <div>
-            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-[20px] border-2 border-dark shadow-[4px_4px_0_#1B1B1F] md:shadow-[var(--shadow-m)]">
-              <Image
-                src={course.image}
-                alt={`${course.name} course at ${S.name}`}
-                fill
-                sizes="(min-width: 1200px) 680px, (min-width: 1024px) 56vw, 100vw"
-                className="object-cover"
-              />
-            </div>
             <h2 id="about-course" className="h2 flex items-center gap-3">
               <RingAccent /> About this Course
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-dark md:text-lg">{course.long}</p>
 
             <h2 className="h2 mt-12 flex items-center gap-3">
-              <RingAccent /> Syllabus
+              <RingAccent /> Course Curriculum
             </h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {course.syllabus.map((item) => (
-                <li key={item} className="flex gap-3 rounded-xl bg-cream p-4">
-                  <CheckIcon size={20} className="mt-0.5 shrink-0 text-cta-from" />
-                  <span>{item}</span>
+            <p className="mt-2 text-ink-muted">{course.syllabus.length} modules · {course.duration}</p>
+            <ol className="mt-5 space-y-3">
+              {course.syllabus.map((item, i) => (
+                <li key={item}>
+                  <details className="group rounded-2xl border border-dark/10 bg-white shadow-soft" open={i === 0}>
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center gap-4 px-4 py-3 md:px-5">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#C2410C] to-[#B91C1C] font-heading text-sm font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span className="flex-1 font-heading font-semibold">
+                        <span className="block text-[12px] font-medium uppercase tracking-wider text-ink-muted">Module {i + 1}</span>
+                        {item}
+                      </span>
+                      <ChevronDownIcon size={20} className="shrink-0 text-cta-from transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p className="px-4 pb-4 text-[15px] text-ink-muted md:px-5 md:pl-[4.25rem]">
+                      Classroom teaching followed by hands-on practice on your own computer, with an assignment to
+                      check your understanding of {item.split("—")[0]?.trim().toLowerCase()}.
+                    </p>
+                  </details>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
 
-          <div>
-            <div className="on-dark rounded-[20px] bg-dark p-6 text-white shadow-[var(--shadow-m-dark)]">
+          <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+            <div className="card p-6">
+              <h2 className="font-heading text-xl font-bold">Tools You&apos;ll Master</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {course.tools.map((t) => (
+                  <li key={t} className="rounded-xl bg-cream px-3 py-2 font-heading text-sm font-semibold">{t}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="on-dark rounded-[20px] bg-dark p-6 text-white shadow-soft">
               <h2 className="flex items-center gap-3 font-heading text-xl font-bold">
                 <BriefcaseIcon className="text-brand-yellow" /> Career Options
               </h2>
@@ -141,14 +259,60 @@ export default async function CoursePage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              <Link href={enquireHref(course.slug)} className="btn btn-cta mt-6 w-full">
-                Book a Free Demo
-              </Link>
+              <Link href={enquireHref(course.slug)} className="btn btn-cta mt-6 w-full">Book a Free Demo</Link>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ── Certificate ──────────────────────────────────────────────────── */}
+      <section aria-labelledby="cert-title" className="section bg-cream">
+        <div className="container-x grid items-center gap-10 md:grid-cols-2">
+          <div className="reveal">
+            <p className="mb-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-cta-from">Certification</p>
+            <h2 id="cert-title" className="h2">Get Certified and Stand Out</h2>
+            <ul className="mt-5 space-y-3">
+              {[
+                "Institute certificate on completing the course and final test",
+                "Add it to your resume and LinkedIn profile",
+                "Show real projects and assignments in interviews",
+              ].map((t) => (
+                <li key={t} className="flex gap-3">
+                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-yellow">
+                    <CheckIcon size={14} />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            {/* [Certification/recognition details] — add only if true. */}
+          </div>
+          {/* Sample certificate drawn in CSS (no image needed) */}
+          <div className="reveal mx-auto w-full max-w-md" aria-hidden="true">
+            <div className="rotate-[-2deg] rounded-[18px] bg-gradient-to-br from-[#E5352B] via-[#F7941D] to-[#FFE600] p-2 shadow-[0_30px_60px_-25px_rgba(0,0,0,.45)]">
+              <div className="rounded-[12px] bg-white p-6 text-center">
+                <div className="flex justify-center"><Logo size={48} /></div>
+                <p className="mt-2 font-heading text-[11px] font-semibold uppercase tracking-[0.3em] text-ink-muted">Certificate of Completion</p>
+                <p className="mt-4 text-sm text-ink-muted">This is to certify that</p>
+                <p className="mt-1 font-heading text-2xl font-bold">Your Name</p>
+                <p className="mt-2 text-sm text-ink-muted">has successfully completed the course</p>
+                <p className="mt-1 font-heading text-lg font-bold text-cta-from">{course.name}</p>
+                <div className="mt-6 flex items-end justify-between text-left text-[11px] text-ink-muted">
+                  <span className="border-t border-dark/30 pt-1">Director</span>
+                  <AwardIcon size={34} className="text-brand-orange" />
+                  <span className="border-t border-dark/30 pt-1">{S.name}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Mentors dark />
+      <Reviews />
+      <Faq limit={4} />
+
+      {/* ── Related ──────────────────────────────────────────────────────── */}
       <section aria-labelledby="related-title" className="section bg-cream">
         <div className="container-x">
           <h2 id="related-title" className="h2 flex items-center gap-3">
@@ -164,14 +328,14 @@ export default async function CoursePage({ params }: Props) {
                       <Image src={r.image} alt="" fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                     </span>
                     <span className="flex flex-1 flex-col p-5 md:p-6">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-brand-yellow text-dark">
-                      <RIcon size={20} />
-                    </span>
-                    <span className="h3 mt-3 block">{r.name} Course</span>
-                    <span className="mt-2 block flex-1 text-ink-muted">{r.short}</span>
-                    <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-cta-from">
-                      {r.duration} · View details <ArrowRightIcon size={16} />
-                    </span>
+                      <span className="flex size-11 items-center justify-center rounded-full bg-brand-yellow text-dark">
+                        <RIcon size={20} />
+                      </span>
+                      <span className="h3 mt-3 block">{r.name} Course</span>
+                      <span className="mt-2 block flex-1 text-ink-muted">{r.short}</span>
+                      <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-cta-from">
+                        {r.duration} · View details <ArrowRightIcon size={16} />
+                      </span>
                     </span>
                   </Link>
                 </li>
@@ -180,6 +344,8 @@ export default async function CoursePage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      <CtaBand title={`Start your ${course.name} journey`} course={course.slug} />
 
       <JsonLd data={courseSchema(course)} />
     </>

@@ -6,6 +6,8 @@ import { AboutSplit } from "@/components/sections/AboutSplit";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Process } from "@/components/sections/Process";
 import { Reviews } from "@/components/sections/Reviews";
+import { Mentors } from "@/components/sections/Mentors";
+import { FounderMessage } from "@/components/sections/FounderMessage";
 import { CtaBand } from "@/components/ui/CtaBand";
 
 export const metadata = pageMetadata({
@@ -25,6 +27,8 @@ export default function AboutPage() {
       <AboutSplit link={false} />
       <Stats />
       <WhyUs showAbout={false} />
+      <Mentors />
+      <FounderMessage />
       <Process />
       <Reviews />
       <CtaBand />

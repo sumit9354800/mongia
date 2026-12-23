@@ -28,7 +28,7 @@ export function Gallery({ heading = true }: { heading?: boolean }) {
               data-gallery-index={i}
               aria-label={`${g.label} — view larger photo`}
               aria-haspopup="dialog"
-              className="reveal group relative block w-full overflow-hidden rounded-[18px] border-2 border-dark text-left shadow-[var(--shadow-m)]"
+              className="reveal group relative block w-full overflow-hidden rounded-[18px] border border-dark/10 text-left shadow-soft"
               style={g.src ? undefined : { aspectRatio: RATIOS[i % RATIOS.length] }}
             >
               {g.src && g.width && g.height ? (

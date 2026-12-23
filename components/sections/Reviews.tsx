@@ -20,33 +20,30 @@ export function Reviews() {
             {items.map((t, i) => (
               <li
                 key={i}
-                className="w-[86%] shrink-0 rounded-[18px] border-2 border-dark bg-white p-5 shadow-[4px_4px_0_#1B1B1F] md:p-6 md:shadow-[var(--shadow-m)] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
+                className="w-[84%] shrink-0 overflow-hidden rounded-[20px] border border-dark/10 bg-white p-5 shadow-soft md:p-6 sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
               >
                 <figure className="flex h-full flex-col">
+                  {t.photo ? (
+                    <div className="relative -mx-5 -mt-5 mb-4 aspect-[16/10] overflow-hidden md:-mx-6 md:-mt-6">
+                      <Image src={t.photo.replace("w=160&h=160", "w=600&h=375")} alt="" fill sizes="(min-width: 1024px) 380px, 86vw" className="object-cover" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/10 to-transparent" aria-hidden="true" />
+                      <figcaption className="absolute bottom-3 left-4 text-white">
+                        <span className="block font-heading font-semibold">{t.name}</span>
+                        <span className="block text-sm text-white/85">{t.course}</span>
+                      </figcaption>
+                    </div>
+                  ) : null}
                   <p role="img" aria-label={`${t.rating} out of 5 stars`} className="text-lg leading-none tracking-[0.15em] text-cta-from">
                     {"★".repeat(t.rating)}
                     <span className="text-dark/25">{"★".repeat(5 - t.rating)}</span>
                   </p>
-                  <blockquote className="mt-4 flex-1 text-dark">&ldquo;{t.text}&rdquo;</blockquote>
-                  <figcaption className="mt-5 flex items-center gap-3">
-                    {t.photo ? (
-                      <Image
-                        src={t.photo}
-                        alt=""
-                        width={48}
-                        height={48}
-                        className="size-12 shrink-0 rounded-full border-2 border-brand-yellow object-cover"
-                      />
-                    ) : (
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-yellow font-heading font-bold text-dark" aria-hidden="true">
-                        {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "S"}
-                      </span>
-                    )}
-                    <span>
+                  <blockquote className="mt-3 flex-1 text-dark">&ldquo;{t.text}&rdquo;</blockquote>
+                  {t.photo ? null : (
+                    <figcaption className="mt-4">
                       <span className="block font-heading font-semibold">{t.name}</span>
                       <span className="block text-sm text-ink-muted">{t.course}</span>
-                    </span>
-                  </figcaption>
+                    </figcaption>
+                  )}
                 </figure>
               </li>
             ))}

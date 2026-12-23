@@ -11,6 +11,19 @@ import { CATEGORY_TABS } from "@/content/site";
 export function CourseFilter({ gridId, emptyId }: { gridId: string; emptyId: string }) {
   const [active, setActive] = useState<string>("all");
 
+  // Start on the category from /courses?category=<id> (links from the home page).
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const c = new URLSearchParams(window.location.search).get("category");
+        if (c && CATEGORY_TABS.some((t) => t.id === c)) setActive(c);
+      } catch {
+        /* ignore */
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
+
   useEffect(() => {
     const grid = document.getElementById(gridId);
     const empty = document.getElementById(emptyId);
@@ -18,7 +31,7 @@ export function CourseFilter({ gridId, emptyId }: { gridId: string; emptyId: str
     let visible = 0;
     grid.querySelectorAll<HTMLElement>("[data-course-card]").forEach((card) => {
       const cat = card.dataset.category ?? "";
-      const show = active === "all" || cat === active || (active === "basic" && cat === "typing");
+      const show = active === "all" || cat === active;
       card.dataset.hidden = String(!show);
       if (show) visible++;
     });
@@ -29,7 +42,7 @@ export function CourseFilter({ gridId, emptyId }: { gridId: string; emptyId: str
     <div
       role="group"
       aria-label="Filter courses"
-      className="mb-6 flex flex-wrap gap-2 md:mb-8 md:justify-center"
+      className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:mb-8 md:flex-wrap md:justify-center md:px-0"
     >
       {CATEGORY_TABS.map((t) => {
         const on = active === t.id;
@@ -40,9 +53,7 @@ export function CourseFilter({ gridId, emptyId }: { gridId: string; emptyId: str
             aria-pressed={on}
             aria-controls={gridId}
             onClick={() => setActive(t.id)}
-            className={`min-h-11 shrink-0 rounded-full border-2 border-dark px-4 font-heading text-sm font-semibold md:px-5 ${
-              on ? "bg-dark text-white" : "bg-white text-dark"
-            }`}
+            className="tab-btn min-h-11 shrink-0 whitespace-nowrap rounded-xl border border-dark/12 bg-white px-4 font-heading text-sm font-semibold text-dark shadow-sm md:px-5"
           >
             {t.label}
           </button>
